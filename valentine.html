@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zamokuhle ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: "Arial", sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #ffe0f0);
+    overflow: hidden;
+    color: #fff;
+}
+
+/* Slides */
+.slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+    pointer-events: none;
+}
+
+.slide.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.content {
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+    background: rgba(255,255,255,0.18);
+    padding: 35px 25px;
+    border-radius: 28px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 35px rgba(255,255,255,0.35);
+}
+
+h1 {
+    font-size: clamp(2em, 6vw, 3em);
+    color: #ff1a75;
+    text-shadow: 2px 2px 12px #fff;
+}
+
+p {
+    font-size: clamp(1.1em, 4vw, 1.3em);
+    line-height: 1.7;
+}
+
+button {
+    margin-top: 25px;
+    padding: 15px 40px;
+    font-size: 18px;
+    border: none;
+    border-radius: 40px;
+    background-color: #ff1a75;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+}
+
+button.secondary {
+    background-color: rgba(255,255,255,0.7);
+    color: #ff1a75;
+    margin-left: 10px;
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    font-size: 22px;
+    animation: floatUp 8s linear infinite;
+    cursor: pointer;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(110vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SLIDE 1 -->
+<div class="slide active">
+    <div class="content">
+        <h1>Hey Zamokuhle ❤️</h1>
+        <p>This is just for you.  
+        Take a breath… and let this moment sink in.</p>
+        <button onclick="nextSlide()">Continue 💖</button>
+    </div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide">
+    <div class="content">
+        <p>
+            Some people come into your life quietly…  
+            and suddenly they matter more than you expected.
+        </p>
+        <button onclick="nextSlide()">Next 💕</button>
+    </div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide">
+    <div class="content">
+        <p>
+            You make things feel lighter.  
+            Being around you feels calm, warm, and real.
+        </p>
+        <button onclick="nextSlide()">Next ✨</button>
+    </div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide">
+    <div class="content">
+        <p>
+            I admire the way you smile,  
+            the way you speak,  
+            and the way you simply exist.
+        </p>
+        <button onclick="nextSlide()">Next 💫</button>
+    </div>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide">
+    <div class="content">
+        <p>Tap the floating hearts 💖</p>
+        <p>Each one has something I want you to know.</p>
+        <button onclick="nextSlide()">Next 💞</button>
+    </div>
+</div>
+
+<!-- SLIDE 6 -->
+<div class="slide">
+    <div class="content">
+        <p id="countdown"></p>
+        <p>
+            Valentine’s Day is coming…  
+            and I know exactly who I want to spend it with.
+        </p>
+        <button onclick="nextSlide()">Almost there 💐</button>
+    </div>
+</div>
+
+<!-- SLIDE 7 -->
+<div class="slide">
+    <div class="content">
+        <h1>Will you be my Valentine? 💘</h1>
+        <button onclick="sayYes()">YES 💖</button>
+        <button class="secondary" onclick="sayNo()">NO 🙈</button>
+
+        <p id="finalYes" style="display:none; margin-top:20px;">
+            I can’t wait to spend time with the most beautiful woman in the world 💕  
+            You mean more to me than words can explain.  
+            <br><br><strong>Wola Zamo ❤️</strong>
+        </p>
+
+        <p id="finalNo" style="display:none; margin-top:20px;">
+            😅 Okay… but my heart is still choosing you.
+        </p>
+    </div>
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll(".slide");
+
+function nextSlide() {
+    slides[current].classList.remove("active");
+    current++;
+    slides[current].classList.add("active");
+}
+
+// Countdown
+const target = new Date("Feb 14, 2026 00:00:00").getTime();
+setInterval(() => {
+    const now = new Date().getTime();
+    const diff = target - now;
+    const days = Math.floor(diff / (1000*60*60*24));
+    document.getElementById("countdown").innerHTML =
+        diff > 0 ? `Valentine’s Day in ${days} days ❤️` : "Happy Valentine’s Day 💖";
+}, 1000);
+
+// Buttons
+function sayYes() {
+    document.getElementById("finalYes").style.display = "block";
+}
+function sayNo() {
+    document.getElementById("finalNo").style.display = "block";
+}
+
+// Hearts
+const notes = [
+    "I love your smile 😍",
+    "You make me feel safe ❤️",
+    "You are beautiful ✨",
+    "You matter to me 💕",
+    "My heart chose you 💖"
+];
+
+function heart() {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random() * window.innerWidth + "px";
+    h.onclick = () => alert(notes[Math.floor(Math.random() * notes.length)]);
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 8000);
+}
+setInterval(heart, 800);
+</script>
+
+</body>
+</html>
